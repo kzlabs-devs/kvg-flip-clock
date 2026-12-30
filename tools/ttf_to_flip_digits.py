@@ -57,8 +57,8 @@ def rasterize_digit_to_kvg(font: ImageFont.FreeTypeFont, ch: str) -> bytes:
                 while x < W and px[x, y] >= 120:
                     x += 1
                 x1 = x - 1
-                out += bytes([OP_MOVE]) + struct.pack("<hh", q12_4(float(x0)), q12_4(float(y) + 1.0))
-                out += bytes([OP_LINE]) + struct.pack("<hh", q12_4(float(x1)), q12_4(float(y) + 1.0))
+                out += bytes([OP_MOVE]) + struct.pack("<hh", q12_4(float(x0)), q12_4(float(y)))
+                out += bytes([OP_LINE]) + struct.pack("<hh", q12_4(float(x1)), q12_4(float(y)))
             else:
                 x += 1
     out += bytes([OP_END])
