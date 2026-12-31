@@ -60,10 +60,11 @@ Unlike small `12 px` UI labels (where native single-stroke fonts win), **48–54
 
 | Target | Build / Notes | **Measured FPS** |
 | :--- | :--- | :---: |
-| **`STM32G474CEU6`** (`170 MHz`) | Cortex-M4F, `I2C1 DMA` | **`34.0 – 35.0 FPS`** |
-| **`STM32F411CEU6`** (`100 MHz`) | Cortex-M4F, `I2C1 DMA` | **`31.5 – 33.0 FPS`** |
-| **`STM32WB55CGU6`** (`64 MHz`) | Cortex-M4F, `I2C1 DMA` | **`27.5 – 28.9 FPS`** |
-| **`STM32F103CBT6`** (`72 MHz`) | Cortex-M3 soft-float, `I2C1 DMA` | **`19.8 – 20.4 FPS`** |
+| **`STM32G474CEU6`** (`170 MHz`) | Cortex-M4F, `float` (`-O0`), `I2C1 DMA` | **`34.0 – 35.0 FPS`** |
+| **`STM32F411CEU6`** (`100 MHz`) | Cortex-M4F, `float` (`-O0`), `I2C1 DMA` | **`31.5 – 33.0 FPS`** |
+| **`CH32V003F4P6`** (`48 MHz`) | **RISC-V2A, integer `Q12.4`, no DMA** (`11,940 B` Flash / `1,332 B` RAM) | **`30.0 – 30.7 FPS`** |
+| **`STM32WB55CGU6`** (`64 MHz`) | Cortex-M4F, `float` (`-O0`), `I2C1 DMA` | **`27.5 – 28.9 FPS`** |
+| **`STM32F103CBT6`** (`72 MHz`) | Cortex-M3 soft-float (`-O0`), `I2C1 DMA` | **`19.8 – 20.4 FPS`** |
 | **`ATmega328PB` Nano** (`16 MHz`) | AVR 8-bit, `PROGMEM` + integer `Q12.4`, `Wire.h` (`16,690 B` Flash / `1,457 B` RAM) | **`16.0 – 16.6 FPS`** |
 
 ---
