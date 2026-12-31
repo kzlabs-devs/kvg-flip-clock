@@ -52,9 +52,19 @@ Unlike small `12 px` UI labels (where native single-stroke fonts win), **48–54
 
 ## Target Hardware
 
-- **MCU:** `STM32` (`NUCLEO-F401RE` / `F103` / `G474`) or `ESP32-S3`
-- **Display:** `0.96" I2C SSD1306` OLED (`128×64`, DMA framebuffer)
+- **MCU:** `STM32` (`NUCLEO-F401RE` / `F411` / `G474` / `WB55` / `F103`), `ATmega328PB` (Arduino Nano, `arduino_nano_oled_flip/`), or `ESP32-S3`
+- **Display:** `0.96" I2C SSD1306` OLED (`128×64`, DMA framebuffer on STM32; `Wire.h` chunked I2C @ `400 kHz` on AVR)
 - **Optional:** DS3231 RTC module or Wi-Fi NTP time sync (on ESP32)
+
+### Measured FPS (`SSD1306 128×64`, `I2C 400 kHz`)
+
+| Target | Build / Notes | **Measured FPS** |
+| :--- | :--- | :---: |
+| **`STM32G474CEU6`** (`170 MHz`) | Cortex-M4F, `I2C1 DMA` | **`34.0 – 35.0 FPS`** |
+| **`STM32F411CEU6`** (`100 MHz`) | Cortex-M4F, `I2C1 DMA` | **`31.5 – 33.0 FPS`** |
+| **`STM32WB55CGU6`** (`64 MHz`) | Cortex-M4F, `I2C1 DMA` | **`27.5 – 28.9 FPS`** |
+| **`STM32F103CBT6`** (`72 MHz`) | Cortex-M3 soft-float, `I2C1 DMA` | **`19.8 – 20.4 FPS`** |
+| **`ATmega328PB` Nano** (`16 MHz`) | AVR 8-bit, `PROGMEM` + integer `Q12.4`, `Wire.h` (`16,690 B` Flash / `1,457 B` RAM) | **`16.0 – 16.6 FPS`** |
 
 ---
 
@@ -63,6 +73,7 @@ Unlike small `12 px` UI labels (where native single-stroke fonts win), **48–54
 - [x] Compile condensed bold outline `0–9` digits (`Terminus Bold`, `6,940 B`) to `kvg_flip_digits.h`
 - [x] Implement Y-clipped `kvg_line_fn` callback with true 1-bit occlusion at the hinge
 - [x] First live hardware test on `NUCLEO-F401RE` (`15:30 → 15:53...`)
+- [x] Standalone **Arduino Nano (`ATmega328PB @ 16 MHz`)** port in `arduino_nano_oled_flip/` (`PROGMEM` + integer `Q12.4`, `USBasp` + MiniCore, **`16.0 – 16.6 FPS`**, zero external libraries)
 - [ ] Add easing curve (`ease-in` fold / slight bounce settle)
 - [ ] Capture animated GIF of the split-flap transition
 - [ ] Optional DS3231 RTC / Wi-Fi NTP time sync
